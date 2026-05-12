@@ -1,5 +1,9 @@
 # Changelog
 
+### 0.4.2 (upcoming)
+
+* [PLT-3581] Add configurable sign-out URL via `--sign-out-url` / `OAUTH2_PROXY_SIGN_OUT_URL` to support non-standard IdP logout flows (e.g. Autentica/REDSARA)
+
 ### 0.4.1 (2026-03-25)
 
 * [PLT-3959] Fix CVE-2026-25679: Bump Go stdlib from 1.25.3 to 1.25.8
