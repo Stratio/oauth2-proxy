@@ -274,8 +274,8 @@ func (p *SISProvider) GetSignOutURL(redirectURI string) string {
 	// copy URL
 	redirect := *p.SignOutURL
 	if redirectURI != "" {
-		v := url.Values{}
-		v.Add("rd", redirectURI)
+		v := redirect.Query()
+		v.Set("rd", redirectURI)
 		redirect.RawQuery = v.Encode()
 	}
 	return redirect.String()
