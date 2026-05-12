@@ -502,6 +502,7 @@ type LegacyProvider struct {
 	GoogleUseApplicationDefaultCredentials bool     `flag:"google-use-application-default-credentials" cfg:"google_use_application_default_credentials"`
 
 	SISRootURL            string   `flag:"sis-root-url" cfg:"sis_root_url"`
+	SignOutURL            string   `flag:"sign-out-url" cfg:"sign_out_url"`
 	ClearExtraCookieNames []string `flag:"clear-extra-cookie-names" cfg:"clear_extra_cookie_names"`
 
 	// These options allow for other providers besides Google, with
@@ -671,6 +672,7 @@ func (l *LegacyProvider) convert() (Providers, error) {
 		Scope:               l.Scope,
 		AllowedGroups:       l.AllowedGroups,
 		CodeChallengeMethod: l.CodeChallengeMethod,
+		SignOutURL:          l.SignOutURL,
 	}
 
 	// This part is out of the switch section for all providers that support OIDC

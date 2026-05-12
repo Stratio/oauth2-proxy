@@ -80,6 +80,8 @@ type Provider struct {
 	AllowedGroups []string `json:"allowedGroups,omitempty"`
 	// The code challenge method
 	CodeChallengeMethod string `json:"code_challenge_method,omitempty"`
+	// SignOutURL overrides the provider's default sign-out redirect URL
+	SignOutURL string `json:"signOutURL,omitempty"`
 }
 
 // ProviderType is used to enumerate the different provider type options
