@@ -2,7 +2,7 @@
 
 ### 0.6.0 (upcoming)
 
-* Pending changelog
+* [PLT-3581] Add configurable sign-out URL via `--sign-out-url` / `OAUTH2_PROXY_SIGN_OUT_URL` to support non-standard IdP logout flows (e.g. Autentica/REDSARA)
 
 ## Previous development
 
