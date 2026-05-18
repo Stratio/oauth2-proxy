@@ -141,6 +141,8 @@ type Provider struct {
 
 	// URL to call to perform backend logout, `{id_token}` would be replaced by the actual `id_token` if available in the session
 	BackendLogoutURL string `yaml:"backendLogoutURL"`
+	// SignOutURL overrides the provider's default sign-out redirect URL
+	SignOutURL string `yaml:"signOutURL,omitempty"`
 }
 
 // ProviderType is used to enumerate the different provider type options
