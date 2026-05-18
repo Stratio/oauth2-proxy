@@ -134,6 +134,7 @@ func newProviderDataFromConfig(providerConfig options.Provider) (*ProviderData, 
 		"profile":  {dst: &p.ProfileURL, raw: providerConfig.ProfileURL},
 		"validate": {dst: &p.ValidateURL, raw: providerConfig.ValidateURL},
 		"resource": {dst: &p.ProtectedResource, raw: providerConfig.ProtectedResource},
+		"signout":  {dst: &p.SignOutURL, raw: providerConfig.SignOutURL},
 	} {
 		var err error
 		*u.dst, err = url.Parse(u.raw)
