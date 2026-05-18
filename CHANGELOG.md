@@ -4,7 +4,7 @@
 
 * [PLT-3581] Add configurable sign-out URL via `--sign-out-url` / `OAUTH2_PROXY_SIGN_OUT_URL` to support non-standard IdP logout flows (e.g. Autentica/REDSARA)
 
-### 7.5.1-0.3.1 (2025-06-30)
+### 7.5.1-0.3.1 (2026-05-18)
 
 * [PLT-2291] Fix: Handle missing JWT cookie on oauth2-proxy logout
 
