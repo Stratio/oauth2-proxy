@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/http"
 	"net/url"
 
 	"github.com/oauth2-proxy/oauth2-proxy/v7/pkg/apis/middleware"
@@ -20,6 +21,10 @@ var (
 	// ErrMissingCode is returned when a Redeem method is called with an empty
 	// code
 	ErrMissingCode = errors.New("missing code")
+
+	// ErrEmailNotVerified is returned when the provider reports the user's
+	// email address as not verified
+	ErrEmailNotVerified = errors.New("email not verified")
 
 	// ErrMissingIDToken is returned when an oidc.Token does not contain the
 	// extra `id_token` field for an IDToken.
@@ -71,7 +76,7 @@ func (p *ProviderData) Redeem(ctx context.Context, redirectURL, code, codeVerifi
 
 	result := requests.New(p.RedeemURL.String()).
 		WithContext(ctx).
-		WithMethod("POST").
+		WithMethod(http.MethodPost).
 		WithBody(bytes.NewBufferString(params.Encode())).
 		SetHeader("Content-Type", "application/x-www-form-urlencoded").
 		Do()
@@ -148,7 +153,7 @@ func (p *ProviderData) RefreshSession(_ context.Context, _ *sessions.SessionStat
 // CreateSessionFromToken converts Bearer IDTokens into sessions
 func (p *ProviderData) CreateSessionFromToken(ctx context.Context, token string) (*sessions.SessionState, error) {
 	if p.Verifier != nil {
-		return middleware.CreateTokenToSessionFunc(p.Verifier.Verify)(ctx, token)
+		return middleware.CreateTokenToSessionFunc(p.Verifier.Verify, p.SessionClaimMapping())(ctx, token)
 	}
 	return nil, ErrNotImplemented
 }
@@ -156,4 +161,12 @@ func (p *ProviderData) CreateSessionFromToken(ctx context.Context, token string)
 // GetSignOutURL for this provider if any
 func (p *ProviderData) GetSignOutURL(redirectURI string) string {
 	return redirectURI
+}
+
+// SessionClaimMapping returns the generic bearer session mapping, inheriting only
+// the provider's groups claim and leaving other fields at their bearer defaults.
+func (p *ProviderData) SessionClaimMapping() middleware.SessionClaimMapping {
+	return middleware.SessionClaimMapping{
+		Groups: p.GroupsClaim,
+	}
 }
