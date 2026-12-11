@@ -2,6 +2,7 @@
 
 ### 0.6.0 (upcoming)
 
+* [PLT-5696] Stop logging secrets: the client secret (`Provider data = ...` at startup), the value of the extra cookies cleared on sign-out (the session JWT) and, in the SIS provider, the token request parameters (client secret and code) and the token response
 * [PLT-3581] Add configurable sign-out URL via `--sign-out-url` / `OAUTH2_PROXY_SIGN_OUT_URL` to support non-standard IdP logout flows (e.g. Autentica/REDSARA)
 
 ## Previous development

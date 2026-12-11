@@ -559,14 +559,13 @@ func (p *OAuthProxy) LoadCookiedSession(req *http.Request) (*sessionsapi.Session
 // ClearExtraCookies clears extra cookies if found in request
 func (p *OAuthProxy) ClearExtraCookies(rw http.ResponseWriter, req *http.Request) {
 	if provider, ok := p.provider.(*providers.SISProvider); ok {
-		fmt.Printf("Provider ClientID: %s", provider.ClientID)
 		for _, name := range provider.ClearExtraCookieNames {
 			c, err := req.Cookie(name)
 			if err != nil {
 				logger.Printf("Cookie %s could not be retrieved from request: %v", name, err)
 				continue
 			}
-			logger.Printf("Extra cookie %s found in request: %#v", name, c)
+			logger.Printf("Extra cookie %s found in request, clearing it", name)
 			http.SetCookie(rw, cookies.MakeCookieFromOptions(req, &cookies.CookieOptions{
 				Name:       c.Name,
 				Value:      "",

@@ -169,7 +169,6 @@ func (p *SISProvider) Redeem(ctx context.Context, redirectURL, code, codeVerifie
 		SetHeader("Content-Type", "application/x-www-form-urlencoded").
 		Do()
 	if result.Error() != nil {
-		fmt.Println("ERROR 1", result, params)
 		return nil, result.Error()
 	}
 
@@ -181,7 +180,6 @@ func (p *SISProvider) Redeem(ctx context.Context, redirectURL, code, codeVerifie
 
 	err = result.UnmarshalInto(&jsonResponse)
 	if err == nil {
-		fmt.Println("ERROR 2", result)
 		expires := time.Now().Add(time.Duration(jsonResponse.ExpiresOn) * time.Second).Truncate(time.Second)
 		s = &sessions.SessionState{
 			AccessToken: jsonResponse.AccessToken,
@@ -193,7 +191,6 @@ func (p *SISProvider) Redeem(ctx context.Context, redirectURL, code, codeVerifie
 	var v url.Values
 	v, err = url.ParseQuery(string(result.Body()))
 	if err != nil {
-		fmt.Println("ERROR 3", result)
 		return
 	}
 
@@ -203,20 +200,18 @@ func (p *SISProvider) Redeem(ctx context.Context, redirectURL, code, codeVerifie
 		var i int
 		i, err = strconv.Atoi(e)
 		if err != nil {
-			fmt.Println("ERROR 4", result)
 			return
 		}
 		expires = time.Now().Add(time.Duration(i) * time.Second).Truncate(time.Second)
 	} else {
-		err = fmt.Errorf("no expiration found %s", result.Body())
+		err = errors.New("no expiration found in SIS token response")
 	}
 
 	if a := v.Get("access_token"); a != "" {
 		created := time.Now()
 		s = &sessions.SessionState{AccessToken: a, CreatedAt: &created, ExpiresOn: &expires}
 	} else {
-		fmt.Println("ERROR 5", result)
-		err = fmt.Errorf("no access token found %s", result.Body())
+		err = errors.New("no access token found in SIS token response")
 	}
 
 	return
