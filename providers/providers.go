@@ -90,13 +90,11 @@ func newProviderDataFromConfig(providerConfig options.Provider) (*ProviderData, 
 		AuthRequestResponseMode: providerConfig.AuthRequestResponseMode,
 		AdditionalClaims:        providerConfig.AdditionalClaims,
 	}
-	fmt.Println("Provider data = ", p)
 
 	needsVerifier, err := providerRequiresOIDCProviderVerifier(providerConfig.Type)
 	if err != nil {
 		return nil, err
 	}
-	fmt.Println("Needs verifier? ", needsVerifier)
 
 	if needsVerifier {
 		pv, err := internaloidc.NewProviderVerifier(context.TODO(), internaloidc.ProviderVerifierOptions{
