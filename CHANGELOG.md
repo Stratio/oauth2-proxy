@@ -1,12 +1,18 @@
 # Changelog
 
-### 0.6.0 (upcoming)
+### 0.7.0 (upcoming)
+
+* Pending changelog
+
+## Previous development
+
+### Branched to branch-0.6 (2026-12-14)
 
 * [PLT-5696] Stop logging secrets: the client secret (`Provider data = ...` at startup), the value of the extra cookies cleared on sign-out (the session JWT) and, in the SIS provider, the token request parameters (client secret and code) and the token response
 * [PLT-5696] Bump oauth2-proxy upstream to v7.15.6 and build with Go 1.26 (security fixes: GHSA-63jm-59jj-478j, GHSA-wr5q-7wxw-x568 and Go/dependency CVEs)
 * [PLT-3581] Add configurable sign-out URL via `--sign-out-url` / `OAUTH2_PROXY_SIGN_OUT_URL` to support non-standard IdP logout flows (e.g. Autentica/REDSARA)
 
-## Previous development
+
 
 ### Branched to branch-0.5 (2026-05-11)
 
