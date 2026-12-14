@@ -1,6 +1,6 @@
 # Changelog
 
-### 0.6.0 (upcoming)
+### 0.6.0 (2026-12-14)
 
 * [PLT-5696] Stop logging secrets: the client secret (`Provider data = ...` at startup), the value of the extra cookies cleared on sign-out (the session JWT) and, in the SIS provider, the token request parameters (client secret and code) and the token response
 * [PLT-5696] Bump oauth2-proxy upstream to v7.15.6 and build with Go 1.26 (security fixes: GHSA-63jm-59jj-478j, GHSA-wr5q-7wxw-x568 and Go/dependency CVEs)
