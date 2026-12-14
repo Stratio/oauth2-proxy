@@ -55,7 +55,7 @@ oauth2-proxy is a reverse proxy that adds OAuth2/OIDC authentication in front of
 
 ## Stratio Fork — Differences from Upstream
 
-This repo is a fork of [oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy), currently tracking **upstream v7.13.0**. Stratio-specific changes are layered on top via a set of commits starting from `e6593e8`. Do not rebase or squash those commits when bumping the upstream version — instead, cherry-pick or merge them on top of the new upstream tag.
+This repo is a fork of [oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy), currently tracking **upstream v7.15.6**. Stratio-specific changes are layered on top via a set of commits starting from `e6593e8`. Do not rebase or squash those commits when bumping the upstream version — instead, cherry-pick or merge them on top of the new upstream tag.
 
 ### SIS Provider (`providers/sis.go`)
 
@@ -112,4 +112,4 @@ gh api repos/<org>/oauth2-proxy/commits/<sha>/check-runs \
   --jq '.check_runs[] | select(.name | contains("Docker")) | {name, output: .output}'
 ```
 
-The Dockerfile uses a multi-stage build: `golang:1.25-bookworm` for compilation, then `distroless/static:nonroot` (default) or `alpine` for the runtime image. Supports linux/amd64, arm64, ppc64le, arm/v6, arm/v7, s390x.
+The Dockerfile uses a multi-stage build: `golang:1.26-bookworm` for compilation, then `distroless/static:nonroot` (default) or `alpine` for the runtime image. Supports linux/amd64, arm64, ppc64le, arm/v6, arm/v7, s390x.
